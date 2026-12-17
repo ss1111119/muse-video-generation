@@ -1,0 +1,6 @@
+name: video-generation
+title: Video Generation
+version: 2.1.0
+description: Generate and repair short photorealistic videos from text, a reference image, a previous clip, or a user-uploaded existing video, defaulting to 10 seconds, 16:9, with audio. Four work modes chosen by complexity - fast (character plus scene), cinematic (shot size, camera movement, focal length, composition, lighting), long-form (storyboard, multi-segment generation, ffmpeg stitching, seam verification), and repair/edit for existing videos. Six-part prompt template, verbatim character and dialogue locking, dialogue control, FFmpeg audio post-production (track replacement, mixing, subtitles), local repair versus full regeneration decisions, narrative cutaway and J-Cut/L-Cut transition strategy, body/hand/prop/accessory distortion prevention, semi-automatic lip-sync/audio QC, and human viewing/listening acceptance with explicit technical-success, partially-effective, human-passed and unverified labels. Applies recurring-character and natural-skin consistency rules, separates identity and pose references, and condenses overlong prompts, with one simplified retry after an overlong-prompt failure when the tool permits it. Real-voice reference, voice imitation and precise lip-sync remain unverified.
+category: Media
+include_in_prompt: true

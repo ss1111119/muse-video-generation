@@ -1,0 +1,14 @@
+# Private character settings and reference images - never publish
+references/characters.md
+references/*-reference.*
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.mp4
+*.mov
+__pycache__/
+.DS_Store
+*.wav
+*.mp3
+*.m4a
