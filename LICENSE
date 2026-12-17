@@ -1,6 +1,8 @@
 MIT License
 
 Copyright (c) 2026 ss1111119
+Copyright (c) 2026 Mason Mosen
+Copyright (c) 2026 Jiang Yong Luo
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,14 +21,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-The MIT permission and warranty terms above also apply to adapted material
-from these upstream projects. See SOURCES.md for the pinned upstream licenses.
-
-Copyright (c) 2026 Mason Mosen
-  masonmosen/muse-video-prompt-skill (commit e184502)
-
-Copyright (c) 2026 Jiang Yong Luo
-  LuoJiangYong/muse-video-skill (v0.37.3, commit 5eca3a0)
