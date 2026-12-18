@@ -43,3 +43,6 @@ characters.md
 *.opus
 *.srt
 *.vtt
+
+# 本機交接紀錄（含私人路徑，不公開）
+CLAUDE.md
