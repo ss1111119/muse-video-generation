@@ -121,6 +121,36 @@ class MediaTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(hashlib.sha256(source.read_bytes()).digest(), original)
 
+    def test_compare_sheet_layout_crop_and_overwrite(self):
+        reference = self.work / "ref image.png"
+        self.ffmpeg("-f", "lavfi", "-i", "testsrc2=size=200x300",
+                    "-frames:v", "1", reference)
+        for name in ("wide.mp4", "portrait.mp4", "silent.mp4"):
+            with self.subTest(name=name):
+                out = f"sheet {name}.png"
+                result = self.cli("compare_sheet.py", reference,
+                                  self.fixtures / name, "3", out,
+                                  "--height", "120")
+                self.assertIn("order: reference,", result.stdout)
+                self.assert_png(out)
+                height = self.probe(self.work / out)["streams"][0]["height"]
+                self.assertEqual(height, 120)
+        out = self.work / "cropped.png"
+        self.cli("compare_sheet.py", reference, self.fixtures / "wide.mp4",
+                 "2", out, "--ref-crop", "100:100:50:50")
+        original = out.read_bytes()
+        self.assertNotEqual(
+            self.cli("compare_sheet.py", reference, self.fixtures / "wide.mp4",
+                     "2", out, check=False).returncode, 0)
+        self.assertEqual(out.read_bytes(), original)
+        for args in (("0",), ("2", "x.png", "--ref-crop", "bad"),
+                     ("2", "y.png", "--height", "10")):
+            with self.subTest(args=args):
+                self.assertNotEqual(
+                    self.cli("compare_sheet.py", reference,
+                             self.fixtures / "wide.mp4", *args,
+                             check=False).returncode, 0)
+
     def test_audio_qc_estimates_intervals_and_extracts_frames(self):
         result = self.cli(
             "audio_qc.py", self.fixtures / "wide.mp4", "--frames", "2",
