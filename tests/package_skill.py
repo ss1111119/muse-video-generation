@@ -18,6 +18,7 @@ SKILL_PATHS = (
     "SOURCES.md",
     "skill.yaml",
     "bin/audio_qc.py",
+    "bin/compare_sheet.py",
     "bin/extract_frames.py",
     "references/anti-distortion.md",
     "references/characters.example.md",

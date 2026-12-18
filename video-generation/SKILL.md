@@ -3,7 +3,7 @@ name: video-generation
 description: "Generate and repair short photorealistic videos from text, a reference image, a previous clip, or a user-uploaded existing video. Four work modes chosen by complexity: fast, cinematic, long-form, and repair/edit. Six-part prompt templates, verbatim character and dialogue locking, audio post-production, transition strategy, distortion prevention, semi-automatic QC and human acceptance."
 ---
 
-# Video Generation v2.1.0
+# Video Generation v2.1.1
 
 Generic rules for every video request live in this file. Character specific
 settings live in `references/characters.md` (copy
@@ -202,6 +202,7 @@ original clip. Never overwrite the uploaded original.
 Follow [references/qc-acceptance.md](references/qc-acceptance.md).
 
 - Verify the returned file duration, dimensions and audio track with `ffprobe`, and sample frames across the clip before you describe it. Use [bin/extract_frames.py](bin/extract_frames.py) for uniform frame extraction (local ffprobe/ffmpeg only, refuses to overwrite by default), or extract manually.
+- When an identity reference image exists, build a side-by-side sheet with [bin/compare_sheet.py](bin/compare_sheet.py) (reference on the left, evenly sampled frames on the right; layout only, no face detection or recognition) and report face shape, eyes, nose and mouth, hairstyle and apparent age as consistent, deviating or clearly different. Visual comparison supports the user's judgement and never confirms identity on its own.
 - For dialogue or repaired clips, run [bin/audio_qc.py](bin/audio_qc.py) to estimate non-silent intervals and volume and optionally extract frames at interval midpoints. Silence detection estimates sound-energy intervals only; it is not speech or syllable recognition and cannot prove exact dialogue, pronunciation or per-syllable lip-sync.
 
 - Check against the request and storyboard: character identity, face deformation, hairstyle, outfit, natural skin, action, scene, aspect ratio, signage/text garbling, brand marks, carried-over accessories, hands, props and accessories. Flag deviations honestly, such as a stronger expression than asked, a missing wider shot, or an ending gaze that differs.
