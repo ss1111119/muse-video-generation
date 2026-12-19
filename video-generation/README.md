@@ -1,4 +1,4 @@
-# Video Generation Skill v2.1.1
+# Video Generation Skill v2.1.2
 
 把此 `video-generation/` 目錄完整放入目前 Muse workspace 的 `custom-skills/`。確認 `SKILL.md` 和 `skill.yaml` 同層，並使用有內建影片生成工具的 Muse 環境。
 

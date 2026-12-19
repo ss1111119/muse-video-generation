@@ -1,4 +1,4 @@
-# v2.1.1 驗證紀錄
+# v2.1.2 驗證紀錄
 
 本紀錄保留既有 Muse 實測的判定，也記錄此次用合成影片重跑的本機測試。可依 [貢獻指南](../CONTRIBUTING.md) 重現。生成工作流程及工具介面以 [SKILL.md](../video-generation/SKILL.md) 為準。
 

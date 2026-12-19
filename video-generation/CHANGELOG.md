@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 未發布
+## v2.1.2 — 2026-12-19
 
 - `SKILL.md`、`references/stitch-workflow.md`：影片工具沒有
   `resume_from_snapshot_id`，改為以上一支的專案 `video_id` 接續。

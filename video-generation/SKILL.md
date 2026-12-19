@@ -3,7 +3,7 @@ name: video-generation
 description: "Generate and repair short photorealistic videos from text, a reference image, a previous clip, or a user-uploaded existing video. Four work modes chosen by complexity: fast, cinematic, long-form, and repair/edit. Six-part prompt templates, verbatim character and dialogue locking, audio post-production, transition strategy, distortion prevention, semi-automatic QC and human acceptance."
 ---
 
-# Video Generation v2.1.1
+# Video Generation v2.1.2
 
 Generic rules for every video request live in this file. Character specific
 settings live in `references/characters.md` (copy
