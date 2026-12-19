@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 未發布
+
+- `SKILL.md`、`references/stitch-workflow.md`：影片工具沒有
+  `resume_from_snapshot_id`，改為以上一支的專案 `video_id` 接續。
+  註明接續可能無縫延續，也可能在同場景重開新鏡頭，要比對接縫影格。
+  「接續會讓臉逐輪變寬變老」改寫為證據有限的觀察，保留新場景從
+  原始參考圖重來的做法。依據見 `docs/validation.md` 的實驗 02。
+
 ## v2.1.1 — 2026-12-18
 
 - 新增 `bin/compare_sheet.py`：身份參考圖放最左、影片均勻抽出的

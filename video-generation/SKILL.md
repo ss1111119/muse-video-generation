@@ -68,7 +68,7 @@ One success is not stable support. Report each aspect with its own label.
 
 ## Modes and defaults
 
-- Support three generation modes: text to video, image to video with a reference image, and video extension by continuing a previous clip with `resume_from_snapshot_id`. Also support analyzing, editing and repairing a user-uploaded existing video with local tools, regenerating only the segments that need it.
+- Support three generation modes: text to video, image to video with a reference image, and video extension by continuing a previous clip, passing that clip's project `video_id` to the video tool. Also support analyzing, editing and repairing a user-uploaded existing video with local tools, regenerating only the segments that need it.
 
 - Default to a 10 second clip, 16:9 aspect ratio, with an audio track, unless the user asks for something else. Character series defaults in characters.md override this (for example, a series may default to horizontal 4:3 with no dialogue).
 
@@ -102,7 +102,7 @@ One success is not stable support. Report each aspect with its own label.
 
 - Keep the character face, hairstyle, age and natural skin texture consistent in every frame, and treat identity preservation as the highest priority over action complexity. Never guarantee identity consistency; it is discipline plus probability.
 
-- Restart each new scene from the original identity reference image, and avoid chaining continuations from the latest clip with `resume_from_snapshot_id` across many rounds, because the face drifts wider and older a little each round. Use video extension only when the user asks to continue that exact clip or the same continuous scene, warn about drift after repeated rounds, and never claim snapshot continuation locks identity.
+- Restart each new scene from the original identity reference image, and avoid chaining continuations from the latest clip across many rounds. The video tool has no `resume_from_snapshot_id`; continuing passes the earlier project's `video_id`, and the new clip may extend seamlessly from the last frame or open a new shot in the same scene, so never promise a seamless join and check the join frames. In one test the face looked wider and older after three continuations, but the evidence is limited to one character and one chain. Use video extension only when the user asks to continue that exact clip or the same continuous scene, warn that the face may drift after repeated rounds, and never claim continuation locks identity.
 
 - In multi-segment work, reuse the character core description verbatim in every segment prompt; rewriting it is the first cause of face change. Copy the fixed description from characters.md whole, do not summarize it.
 
@@ -218,5 +218,5 @@ Follow [references/qc-acceptance.md](references/qc-acceptance.md).
 ## Environment
 
 - This skill targets Muse with its built-in video generation
-  tool (text/image input, ~10 second clips, snapshot continuation) plus
+  tool (text/image input, ~10 second clips, continuation via `video_id`) plus
   local `ffmpeg`/`ffprobe` for editing, stitching and frame checks.
