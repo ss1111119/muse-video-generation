@@ -76,6 +76,8 @@ One success is not stable support. Report each aspect with its own label.
 
 - Generate at most 6 videos per user message, counting every successful clip for that request, including clips made by agents you hand video work to. State the allowed number when you hand video work to another agent.
 
+- Video generation has its own rolling limit, separate from the general usage the user sees, so the video limit can run out while general usage still looks low. When the tool reports the video limit is reached, stop, tell the user, and do not retry.
+
 ## Shape the prompt before you send it
 
 - Structure the prompt with the six-part template in [references/prompt-template.md](references/prompt-template.md): duration/aspect, character, setting, beats, camera language, sound, dialogue (only when requested), reference-image roles, restrictions. The template organizes; the sent prompt stays a condensed natural description.
@@ -102,7 +104,7 @@ One success is not stable support. Report each aspect with its own label.
 
 - Keep the character face, hairstyle, age and natural skin texture consistent in every frame, and treat identity preservation as the highest priority over action complexity. Never guarantee identity consistency; it is discipline plus probability.
 
-- Restart each new scene from the original identity reference image, and avoid chaining continuations from the latest clip across many rounds. The video tool has no `resume_from_snapshot_id`; continuing passes the earlier project's `video_id`, and the new clip may extend seamlessly from the last frame or open a new shot in the same scene, so never promise a seamless join and check the join frames. In one test the face looked wider and older after three continuations, but the evidence is limited to one character and one chain. Use video extension only when the user asks to continue that exact clip or the same continuous scene, warn that the face may drift after repeated rounds, and never claim continuation locks identity.
+- Restart each new scene from the original identity reference image, and avoid chaining continuations from the latest clip across many rounds. The video tool has no `resume_from_snapshot_id`; continuing passes the earlier project's `video_id`, and the new clip usually extends seamlessly from the last frame (8 of 10 in testing) but sometimes opens a new shot in the same scene, so never promise a seamless join and check the join frames. The prompt opening does not need a bridging action; when the prompt and the last frame disagree, the generator follows the frame. In one test the face looked wider and older after three continuations, but the evidence is limited to one character and one chain. Use video extension only when the user asks to continue that exact clip or the same continuous scene, warn that the face may drift after repeated rounds, and never claim continuation locks identity.
 
 - In multi-segment work, reuse the character core description verbatim in every segment prompt; rewriting it is the first cause of face change. Copy the fixed description from characters.md whole, do not summarize it.
 

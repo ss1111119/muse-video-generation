@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 未發布
+
+- `SKILL.md`、`references/stitch-workflow.md`：接續通常無縫（實測 10 支中
+  8 支），偶爾重開新鏡頭；提示詞開頭不必刻意寫承接動作。
+- `SKILL.md`：影片生成有獨立的上限，和一般用量分開；工具回報上限已達時
+  停止並告知使用者，不重試。依據見 `docs/validation.md` 的實驗 03、04。
+
 ## v2.1.2 — 2026-12-19
 
 - `SKILL.md`、`references/stitch-workflow.md`：影片工具沒有
