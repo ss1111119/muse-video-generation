@@ -1,10 +1,28 @@
 # CHANGELOG
 
-## 未發布
+## v2.2.0 — 2026-12-25
 
+- 新增 `references/formosan-language.md` 與 `bin/formosan_voice.py`：
+  臺灣原住民族語配音。以原語會的族語語音合成系統查配音員、合成 WAV，
+  再把原始語音放進影片。已在 Muse 合成一句成功；發音與搭配
+  Muse 影片的嘴型尚未驗證。
+- `SKILL.md` 新增「Decide what the clip says first」：角色與社群影片先重讀
+  完整設定、用一句話寫出重點、確認符合角色，並核對實際天氣。
+- `references/characters.example.md` 新增職業背景、個性、說話方式、生活
+  環境、內容比例與設定狀態欄位；接續會讓臉變寬變老的說法改為可能偏移。
+- 新增 `references/phone-selfie.md`：手機自拍與社群日常感的拍法選擇、
+  一支片只做一件事、模板與檢查重點。伸手自拍只生成過一支，部分有效。
+- 新增 `bin/seam_check.py`：比對上一支最後一格與新片第一格，輸出初步
+  判定與接縫圖條。門檻沿用實驗 03、04，以 10 支接續片核對。
+- `bin/extract_frames.py` 新增 `--range START:END`，可在指定區間密集抽幀。
+  抽幀改為全部完成後才寫入，並改用視訊流長度，避免音軌較長時失敗。
+- `references/qc-acceptance.md`：先密集抽幀，再區分動態模糊與失真。
+- 自然膚質規則增加例外：用戶要求手機美顏感時可輕微柔化，仍排除
+  瘦臉與放大眼睛。
+- 安裝 ZIP 共 23 個檔案。
 - `SKILL.md`、`references/stitch-workflow.md`：接續通常無縫（實測 10 支中
   8 支），偶爾重開新鏡頭；提示詞開頭不必刻意寫承接動作。
-- `SKILL.md`：影片生成有獨立的上限，和一般用量分開；工具回報上限已達時
+- `SKILL.md`：影片生成的上限看起來和一般用量分開（只觀察到一次）；工具回報上限已達時
   停止並告知使用者，不重試。依據見 `docs/validation.md` 的實驗 03、04。
 
 ## v2.1.2 — 2026-12-19

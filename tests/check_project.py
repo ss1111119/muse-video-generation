@@ -18,6 +18,7 @@ LOCAL_ONLY = {".git", ".venv", "__pycache__", ".pytest_cache", "dist"}
 PUBLIC_SOURCES = {
     "masonmosen/muse-video-prompt-skill": "e184502501b0c2599117d5b6d1540797922c9792",
     "LuoJiangYong/muse-video-skill": "5eca3a098a2bd25d989cdd3ffe614380c724b999",
+    "nanbada/muse-creative-skills": "5560927b10713f28deca96ec86a4f2095177331d",
 }
 PUBLIC_URLS = {
     url
@@ -26,6 +27,9 @@ PUBLIC_URLS = {
         f"https://github.com/{repo}/tree/{commit}",
         f"https://raw.githubusercontent.com/{repo}/{commit}/LICENSE",
     )
+} | {
+    "https://ai-labs.ilrdf.org.tw/",
+    "https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/",
 }
 PRIVATE_LABEL = re.compile(
     r"\u5c0f\u9752|\b\x62\x6f\x62\b|\u8001\u5e2b\u5f71\u7247", re.I

@@ -44,6 +44,18 @@ class ProjectChecks(unittest.TestCase):
         self.assertEqual(len(errors), 3)
         self.assertFalse(external)
 
+    def test_seam_verdict_boundaries(self):
+        classify = runpy.run_path(
+            str(ROOT / "video-generation" / "bin" / "seam_check.py")
+        )["classify"]
+        for seam, baseline, verdict in (
+            (25.0, 28.0, "continuous"), (24.9, 28.0, "uncertain"),
+            (16.0, 28.0, "new-shot"), (14.0, 15.0, "uncertain"),
+            (99.0, 99.0, "uncertain"), (30.0, None, "uncertain"),
+        ):
+            with self.subTest(seam=seam, baseline=baseline):
+                self.assertEqual(classify(seam, baseline), verdict)
+
     def test_failed_ffmpeg_cannot_be_reported_as_non_silence(self):
         audio_qc = runpy.run_path(
             str(ROOT / "video-generation" / "bin" / "audio_qc.py")

@@ -25,7 +25,7 @@ masonmosen/muse-video-prompt-skill（MIT），一致性策略按本工作流實�
   接續是把上一支的專案 `video_id` 傳給影片工具（工具沒有
   `resume_from_snapshot_id`），只用於同一連續場景的延續，且不宣稱它能鎖臉。
   新片通常從上一支最後一格無縫延續（實測 10 支中 8 支），偶爾在同場景
-  重開新鏡頭，接上後要比對上一支最後一格與新片第一格（見第 5 節）。
+  重開新鏡頭，接上後要檢查接縫（見第 5 節）。
   提示詞開頭不必刻意寫承接動作：提示詞和上一支最後一格衝突時，
   模型會優先延續畫面。一次實驗中連續接續三次後，
   臉看起來較寬、較老，但只有一個角色、一條接續鏈，證據有限；
@@ -91,6 +91,8 @@ ffmpeg -n -loglevel error -f concat -safe 1 -i concat-list.txt -c copy full.mp4
 - 每段用 [../bin/extract_frames.py](../bin/extract_frames.py) 均勻抽 3–4 幀，
   或手工 ffmpeg 抽幀；對照分鏡表查：人物身份、髮型、服裝、場景、
   自然肌膚、畫幅、招牌/文字亂碼、品牌標誌。
+- 接續生成的段落先用 [../bin/seam_check.py](../bin/seam_check.py) 比對上一段
+  與新段，再看它輸出的圖條；判定方式見 [qc-acceptance.md](qc-acceptance.md)。
 - 全片在每個接縫 ±1 秒各抽一幀：查換臉、服裝跳變、場景斷裂、
   光線突變。
 - 交付結論分三欄：**吃進提示詞的** / **偏差的**（含可能原因）/

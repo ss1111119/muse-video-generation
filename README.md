@@ -12,12 +12,17 @@
 2. 把整個目錄放入目前 Muse workspace 的 `custom-skills/`。確認 `custom-skills/video-generation/SKILL.md` 與 `skill.yaml` 同層。
 3. 在有內建影片生成工具的 Muse 環境，輸入 [通用範例](examples/README.md) 的提示詞。固定角色可複製 [角色範本](video-generation/references/characters.example.md) 為同目錄的 `characters.md`，並將私人素材儲存在版本控制外。
 
-抽幀和音訊檢查需要 Python 3，以及 `PATH` 上的 FFmpeg 和 FFprobe。拼接與後製也需要 FFmpeg 支援所用的編碼器和濾鏡。請在本機磁碟處理可信的媒體，將結果輸出至專用資料夾。
+抽幀、接縫和音訊檢查需要 Python 3，以及 `PATH` 上的 FFmpeg 和 FFprobe。接縫檢查需要 FFmpeg 5.1 以上。拼接與後製也需要 FFmpeg 支援所用的編碼器和濾鏡。請在本機磁碟處理可信的媒體，將結果輸出至專用資料夾。
 
 ```text
 python video-generation/bin/extract_frames.py clip.mp4 4 review
 python video-generation/bin/audio_qc.py clip.mp4 --frames 2 --frame-prefix review --json
+python video-generation/bin/seam_check.py previous.mp4 next.mp4 seam.png
+python video-generation/bin/formosan_voice.py say 萬大泰雅語 "lokah su" voice.wav
+python video-generation/bin/formosan_voice.py dub clip.mp4 dubbed.mp4 --line voice.wav 2.0
 ```
+
+族語配音涵蓋臺灣原住民族 16 族，做法見[族語配音](video-generation/references/formosan-language.md)。`say` 會把台詞文字送到原住民族語言研究發展基金會的語音合成系統，發音須由熟悉該族語的人確認。
 
 音訊檢查會估計聲音能量區間。台詞、發音、嘴型、轉場和完整動態需由使用者觀看及聆聽驗收。真人錄音參考、聲音模仿和精準對嘴尚未驗證。
 

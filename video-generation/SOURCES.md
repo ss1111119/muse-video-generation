@@ -1,6 +1,6 @@
 # 第三方來源與授權 / Third-party sources
 
-v2.0 起吸收以下兩個開源 Skill 的方法，皆為 MIT 授權。只取技術與流程概念
+v2.0 起吸收 masonmosen 與 LuoJiangYong 兩個開源 Skill 的方法，皆為 MIT 授權。只取技術與流程概念
 並改寫；未整包複製其文件，未採用其對 agent 行為的指示（回覆語言、
 對白預設、提示詞定稿方式），未接入其下游外部付費模型。
 
@@ -31,6 +31,15 @@ v2.0 起吸收以下兩個開源 Skill 的方法，皆為 MIT 授權。只取技
   外部付費模型的編譯器與 API 呼叫流程、內建工具不支援的
   一致性技術（IP-Adapter/FaceID/LoRA/ControlNet）。
 
+## nanbada/muse-creative-skills（僅參考概念）
+
+- 來源與版本：[nanbada/muse-creative-skills（5560927，2026-11-27）](https://github.com/nanbada/muse-creative-skills/tree/5560927b10713f28deca96ec86a4f2095177331d)
+- [該版本的 MIT License](https://raw.githubusercontent.com/nanbada/muse-creative-skills/5560927b10713f28deca96ec86a4f2095177331d/LICENSE)
+  署名為 `Copyright (c) 2026 nanbada`。
+- 參考：以手晃、短暫失焦、曝光飄移等不完美呈現手機感的概念，
+  以及 AI 人物保留標示的原則（references/phone-selfie.md）。
+  文字與模板自行撰寫，未複製其提示詞區塊。
+
 ## 實測經驗
 
 角色一致性、原始參考圖重啟、自然肌膚、身份/姿勢參考分離、
@@ -44,3 +53,9 @@ FFmpeg 音訊後製（技術成功，環境音同軌不可完整分離）、
 判定未通過，經驗改寫為通用案例）、防失真規範
 （單次對照部分有效）、半自動音訊 QC（只估計區間）。
 真人錄音參考、聲音模仿及精準對嘴尚未驗證。
+
+## 原住民族語言研究發展基金會：族語語音合成系統（外部服務）
+
+- 服務：[族語語音合成系統](https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/)
+- `bin/formosan_voice.py` 呼叫其公開 API。本專案未收錄該系統的程式碼、
+  模型、語料或合成音檔，與該基金會沒有合作或背書關係。

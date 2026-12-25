@@ -20,10 +20,29 @@ reorganizing skills.
 
 - Original identity reference image: `<relative/path/to/reference.jpg>`
   (ASCII filename). Restart every new scene from this image instead of
-  chaining continuations, because chaining drifts the face wider and older.
+  chaining continuations, because the face may drift after repeated rounds.
 
 - Character sheet and clip index: `<optional path>`. Read it before
   generating, and update it when a new fixed requirement is settled.
+
+- Background: <occupation and how they work, where they live and with whom,
+  one or two facts that shape their daily life>.
+
+- Personality and humour: <temperament, what they would and would not do,
+  how they react when annoyed or pleased>.
+
+- Speaking style: <tone, typical length, phrases they use or avoid>. Used for
+  captions and requested dialogue.
+
+- Home and usual places: <fixed room details, recurring props, usual spots>.
+  Keep each place the same whenever it appears; do not carry home details
+  into a scene set somewhere else.
+
+- Content mix: <share of topics, topics to avoid>. Do not let one prop or
+  hobby fill every clip.
+
+- Status of these settings: <confirmed by the user, or draft>. Treat a draft
+  as changeable and ask before building a series on it.
 
 - Skin: realistic natural texture with visible delicate pores, fine detail,
   natural tonal variation and under-eye texture, soft realistic highlights.

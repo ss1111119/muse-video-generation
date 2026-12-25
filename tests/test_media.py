@@ -151,6 +151,111 @@ class MediaTests(unittest.TestCase):
                              self.fixtures / "wide.mp4", *args,
                              check=False).returncode, 0)
 
+    def test_extract_frames_range(self):
+        source = self.fixtures / "wide.mp4"
+        self.cli("extract_frames.py", source, "2", "part", "--range", "1:1.5")
+        self.ffmpeg("-ss", "1.125", "-i", source, "-frames:v", "1",
+                    self.work / "expected.png")
+        self.assertEqual((self.work / "part-f1.png").read_bytes(),
+                         (self.work / "expected.png").read_bytes())
+        for value in ("1.5:1", "0:9", "nan:1", "1", "a:b"):
+            with self.subTest(value=value):
+                self.assertNotEqual(
+                    self.cli("extract_frames.py", source, "1", "bad",
+                             "--range", value, check=False).returncode, 0)
+        self.assertNotEqual(
+            self.cli("extract_frames.py", source, "--range",
+                     check=False).returncode, 0)
+
+    def test_seam_check_verdicts_and_strip(self):
+        for name, start in (("first.mp4", "0"), ("second.mp4", "2")):
+            self.ffmpeg("-f", "lavfi", "-i", "testsrc2=size=320x180:rate=24",
+                        "-ss", start, "-t", "2", "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p", self.work / name)
+        self.ffmpeg("-f", "lavfi", "-i", "color=white:size=320x180:rate=24",
+                    "-t", "1", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    self.work / "other.mp4")
+        for name, verdict in (("second.mp4", "continuous"), ("other.mp4", "new-shot")):
+            with self.subTest(name=name):
+                result = json.loads(self.cli(
+                    "seam_check.py", "first.mp4", name, f"strip {name}.png",
+                    "--height", "90", "--json").stdout)
+                self.assertEqual(result["verdict"], verdict)
+                self.assert_png(f"strip {name}.png")
+                stream = self.probe(self.work / f"strip {name}.png")["streams"][0]
+                self.assertEqual((stream["width"], stream["height"]),
+                                 (6 * 160 + 5 * 4 + 24, 90))
+
+    def test_range_uses_frame_on_display(self):
+        self.ffmpeg("-f", "lavfi", "-i", "testsrc2=size=160x90:rate=1",
+                    "-t", "3", "-c:v", "libx264", self.work / "slow.mp4")
+        self.cli("extract_frames.py", "slow.mp4", "1", "slow", "--range", "1.1:1.2")
+        self.ffmpeg("-ss", "1", "-i", self.work / "slow.mp4", "-frames:v", "1",
+                    self.work / "expected.png")
+        self.assertEqual((self.work / "slow-f1.png").read_bytes(),
+                         (self.work / "expected.png").read_bytes())
+
+    def test_seam_and_range_edge_cases(self):
+        wide = self.fixtures / "wide.mp4"
+        self.ffmpeg("-i", wide, "-f", "lavfi", "-i", "sine=duration=6",
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+                    self.work / "longaudio.mp4")
+        self.ffmpeg("-i", wide, "-frames:v", "1", "-an", "-c:v", "libx264",
+                    self.work / "one.mp4")
+        self.ffmpeg("-display_rotation", "90", "-i", wide, "-c", "copy",
+                    self.work / "rotated.mp4")
+        def verdict(*clips):
+            out = "-".join(Path(c).name for c in clips) + ".png"
+            result = json.loads(self.cli("seam_check.py", *clips, out, "--json").stdout)
+            self.assert_png(out)
+            return result
+        plain = verdict(wide, "one.mp4")
+        self.assertEqual(verdict("longaudio.mp4", "one.mp4")["seam_psnr_db"],
+                         plain["seam_psnr_db"])
+        self.assertEqual(verdict("one.mp4", wide)["verdict"], "uncertain")
+        verdict("rotated.mp4", "rotated.mp4")
+        result = self.cli("seam_check.py", "rotated.mp4", wide, "x.png", check=False)
+        self.assertIn("frame sizes differ", result.stderr)
+        self.cli("extract_frames.py", "one.mp4", "1", "single", "--range", "0:0.04")
+        self.assert_png("single-f1.png")
+        self.cli("extract_frames.py", "longaudio.mp4", "3", "long")
+        self.assert_png("long-f3.png")
+        self.assertNotEqual(self.cli("extract_frames.py", "longaudio.mp4", "3",
+                                     "over", "--range", "1:4",
+                                     check=False).returncode, 0)
+        self.assertFalse(list(self.work.glob("over-*")))
+        self.ffmpeg("-i", self.work / "longaudio.mp4", "-c", "copy",
+                    self.work / "longaudio.mkv")
+        self.assertEqual(verdict("longaudio.mkv", "one.mp4")["seam_psnr_db"],
+                         plain["seam_psnr_db"])
+        self.assertNotEqual(self.cli("extract_frames.py", "longaudio.mkv", "1",
+                                     "late", "--range", "4:5",
+                                     check=False).returncode, 0)
+
+    def test_extract_frames_uses_first_video_stream(self):
+        self.ffmpeg("-i", self.fixtures / "silent.mp4", "-i",
+                    self.fixtures / "wide.mp4", "-map", "0:v", "-map", "1:v",
+                    "-c", "copy", self.work / "two.mp4")
+        self.cli("extract_frames.py", "two.mp4", "1", "two", "--range", "0:1")
+        stream = self.probe(self.work / "two-f1.png")["streams"][0]
+        self.assertEqual((stream["width"], stream["height"]), (256, 144))
+
+    def test_seam_check_refuses_bad_input_and_overwrite(self):
+        wide = self.fixtures / "wide.mp4"
+        out = self.work / "seam.png"
+        self.cli("seam_check.py", wide, wide, out)
+        original = out.read_bytes()
+        self.assertNotEqual(
+            self.cli("seam_check.py", wide, wide, out, check=False).returncode, 0)
+        self.assertEqual(out.read_bytes(), original)
+        for args in ((wide, self.fixtures / "portrait.mp4", "a.png"),
+                     (wide, "missing.mp4", "b.png"),
+                     (wide, wide, "c.png", "--frames", "0"),
+                     (wide, wide, "d.png", "--height", "10")):
+            with self.subTest(args=args):
+                self.assertNotEqual(
+                    self.cli("seam_check.py", *args, check=False).returncode, 0)
+
     def test_audio_qc_estimates_intervals_and_extracts_frames(self):
         result = self.cli(
             "audio_qc.py", self.fixtures / "wide.mp4", "--frames", "2",
